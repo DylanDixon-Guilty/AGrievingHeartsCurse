@@ -283,7 +283,7 @@ MonoBehaviour:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 80
+        x: 288
         y: 50
         width: 160
         height: 30
@@ -384,7 +384,7 @@ MonoBehaviour:
       - originConversationID: 1
         originDialogueID: 2
         destinationConversationID: 1
-        destinationDialogueID: 3
+        destinationDialogueID: 20
         isConnector: 0
         priority: 2
       conditionsString: 
@@ -395,7 +395,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 217.29077
+        y: 218
         width: 160
         height: 30
     - id: 3
@@ -426,12 +426,7 @@ MonoBehaviour:
         type: 0
         typeString: CustomFieldType_Text
       - title: Sequence
-        value: 'SendMessage(ShowArtwork, HiddenLanguage_CloseUp, GameManager);
-
-          SetDialoguePanel(false,
-          immediate);
-
-          required SetDialoguePanel(true)@3;'
+        value: 
         type: 0
         typeString: CustomFieldType_Text
       conversationID: 1
@@ -455,8 +450,8 @@ MonoBehaviour:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 80.6116
-        y: 302
+        x: 80
+        y: 386
         width: 160
         height: 30
     - id: 4
@@ -511,7 +506,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 386
+        y: 470
         width: 160
         height: 30
     - id: 5
@@ -566,7 +561,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 470
+        y: 554
         width: 160
         height: 30
     - id: 6
@@ -622,7 +617,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 554
+        y: 638
         width: 160
         height: 30
     - id: 7
@@ -677,7 +672,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 638
+        y: 722
         width: 160
         height: 30
     - id: 8
@@ -733,7 +728,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 722
+        y: 806
         width: 160
         height: 30
     - id: 9
@@ -789,7 +784,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 806
+        y: 890
         width: 160
         height: 30
     - id: 10
@@ -844,7 +839,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 890
+        y: 974
         width: 160
         height: 30
     - id: 11
@@ -900,7 +895,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 974
+        y: 1058
         width: 160
         height: 30
     - id: 13
@@ -956,7 +951,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 1058
+        y: 1142
         width: 160
         height: 30
     - id: 14
@@ -1012,7 +1007,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 1142
+        y: 1226
         width: 160
         height: 30
     - id: 15
@@ -1067,7 +1062,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 1226
+        y: 1310
         width: 160
         height: 30
     - id: 16
@@ -1122,7 +1117,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 1310
+        y: 1394
         width: 160
         height: 30
     - id: 17
@@ -1170,8 +1165,8 @@ MonoBehaviour:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 79.35274
-        y: 1394
+        x: 80
+        y: 1478
         width: 160
         height: 30
     - id: 18
@@ -1219,8 +1214,8 @@ MonoBehaviour:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 273.16467
-        y: 133.45097
+        x: 496
+        y: 134
         width: 160
         height: 30
     - id: 19
@@ -1268,12 +1263,76 @@ MonoBehaviour:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 467.05508
-        y: 134.30421
+        x: 288
+        y: 134
+        width: 160
+        height: 30
+    - id: 20
+      fields:
+      - title: Title
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Description
+        value: Show hidden language
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Actor
+        value: 3
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Conversant
+        value: 2
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Menu Text
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Dialogue Text
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Sequence
+        value: 'SendMessage(ShowArtwork, HiddenLanguage_CloseUp, GameManager);
+
+          SetDialoguePanel(false,
+          immediate);
+
+          Delay(3)->Message(ShowUI);
+
+          required SetDialoguePanel(true)@Message(ShowUI)->Message(Shown);
+
+          Continue()@Message(Shown);'
+        type: 0
+        typeString: CustomFieldType_Text
+      conversationID: 1
+      isRoot: 0
+      isGroup: 0
+      nodeColor: 
+      delaySimStatus: 0
+      falseConditionAction: Block
+      conditionPriority: 2
+      outgoingLinks:
+      - originConversationID: 1
+        originDialogueID: 20
+        destinationConversationID: 1
+        destinationDialogueID: 3
+        isConnector: 0
+        priority: 2
+      conditionsString: 
+      userScript: 
+      onExecute:
+        m_PersistentCalls:
+          m_Calls: []
+      canvasRect:
+        serializedVersion: 2
+        x: 80
+        y: 302
         width: 160
         height: 30
     entryGroups: []
-    canvasScrollPosition: {x: 0, y: 913.9162}
+    canvasScrollPosition: {x: 0, y: 27.18451}
     canvasZoom: 1.0299999
   - id: 2
     fields:
@@ -1585,12 +1644,7 @@ MonoBehaviour:
         type: 0
         typeString: CustomFieldType_Text
       - title: Sequence
-        value: 'SendMessage(ShowArtwork, PillarScuffMark_CloseUp, GameManager);
-
-          SetDialoguePanel(false,
-          immediate);
-
-          required SetDialoguePanel(true)@3;'
+        value: 
         type: 0
         typeString: CustomFieldType_Text
       conversationID: 2
@@ -1615,7 +1669,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 470
+        y: 554
         width: 160
         height: 30
     - id: 6
@@ -1670,7 +1724,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 554
+        y: 638
         width: 160
         height: 30
     - id: 7
@@ -1726,7 +1780,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 722
+        y: 806
         width: 160
         height: 30
     - id: 8
@@ -1781,7 +1835,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 638
+        y: 722
         width: 160
         height: 30
     - id: 9
@@ -1837,7 +1891,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 806.6472
+        y: 890
         width: 160
         height: 30
     - id: 10
@@ -1893,7 +1947,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 890
+        y: 974
         width: 160
         height: 30
     - id: 11
@@ -1937,7 +1991,7 @@ MonoBehaviour:
       - originConversationID: 2
         originDialogueID: 11
         destinationConversationID: 2
-        destinationDialogueID: 12
+        destinationDialogueID: 27
         isConnector: 0
         priority: 2
       conditionsString: 
@@ -1948,7 +2002,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 974
+        y: 1058
         width: 160
         height: 30
     - id: 12
@@ -1979,12 +2033,7 @@ MonoBehaviour:
         type: 0
         typeString: CustomFieldType_Text
       - title: Sequence
-        value: 'SendMessage(ShowArtwork, PillarPressurePlate_CloseUp, GameManager);
-
-          SetDialoguePanel(false,
-          immediate);
-
-          required SetDialoguePanel(true)@3;'
+        value: 
         type: 0
         typeString: CustomFieldType_Text
       conversationID: 2
@@ -2009,7 +2058,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 1058
+        y: 1226
         width: 160
         height: 30
     - id: 13
@@ -2064,7 +2113,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 1142
+        y: 1310
         width: 160
         height: 30
     - id: 14
@@ -2120,7 +2169,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 1226
+        y: 1394
         width: 160
         height: 30
     - id: 15
@@ -2175,7 +2224,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 1310
+        y: 1478
         width: 160
         height: 30
     - id: 16
@@ -2220,7 +2269,7 @@ MonoBehaviour:
       - originConversationID: 2
         originDialogueID: 16
         destinationConversationID: 2
-        destinationDialogueID: 17
+        destinationDialogueID: 28
         isConnector: 0
         priority: 2
       conditionsString: 
@@ -2231,7 +2280,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 1394
+        y: 1562
         width: 160
         height: 30
     - id: 17
@@ -2262,12 +2311,7 @@ MonoBehaviour:
         type: 0
         typeString: CustomFieldType_Text
       - title: Sequence
-        value: 'SendMessage(ShowArtwork, EthanClimbingPillar_CloseUp, GameManager);
-
-          SetDialoguePanel(false,
-          immediate);
-
-          required SetDialoguePanel(true)@3.2;'
+        value: 
         type: 0
         typeString: CustomFieldType_Text
       conversationID: 2
@@ -2292,7 +2336,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 1478.6873
+        y: 1730
         width: 160
         height: 30
     - id: 18
@@ -2336,7 +2380,7 @@ MonoBehaviour:
       - originConversationID: 2
         originDialogueID: 18
         destinationConversationID: 2
-        destinationDialogueID: 19
+        destinationDialogueID: 29
         isConnector: 0
         priority: 2
       conditionsString: 
@@ -2347,7 +2391,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 1562
+        y: 1814
         width: 160
         height: 30
     - id: 19
@@ -2377,12 +2421,7 @@ MonoBehaviour:
         type: 0
         typeString: CustomFieldType_Text
       - title: Sequence
-        value: 'SendMessage(ShowArtwork, OpenedDoor_CloseUp, GameManager);
-
-          SetDialoguePanel(false,
-          immediate);
-
-          required SetDialoguePanel(true)@3;'
+        value: 
         type: 0
         typeString: CustomFieldType_Text
       conversationID: 2
@@ -2407,7 +2446,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 1646.7576
+        y: 1982
         width: 160
         height: 30
     - id: 20
@@ -2456,7 +2495,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 1730
+        y: 2066
         width: 160
         height: 30
     - id: 21
@@ -2607,7 +2646,7 @@ MonoBehaviour:
       - originConversationID: 2
         originDialogueID: 24
         destinationConversationID: 2
-        destinationDialogueID: 5
+        destinationDialogueID: 26
         isConnector: 0
         priority: 2
       conditionsString: 
@@ -2618,7 +2657,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 386.64725
+        y: 386
         width: 160
         height: 30
     - id: 25
@@ -2670,8 +2709,264 @@ MonoBehaviour:
         y: 134
         width: 160
         height: 30
+    - id: 26
+      fields:
+      - title: Title
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Description
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Actor
+        value: 3
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Conversant
+        value: 2
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Menu Text
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Dialogue Text
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Sequence
+        value: 'SendMessage(ShowArtwork, PillarScuffMark_CloseUp, GameManager);
+
+          SetDialoguePanel(false,
+          immediate);
+
+          Delay(3)->Message(ShowUI);
+
+          required SetDialoguePanel(true)@Message(ShowUI)->Message(Shown);
+
+          Continue()@Message(Shown);'
+        type: 0
+        typeString: CustomFieldType_Text
+      conversationID: 2
+      isRoot: 0
+      isGroup: 0
+      nodeColor: 
+      delaySimStatus: 0
+      falseConditionAction: Block
+      conditionPriority: 2
+      outgoingLinks:
+      - originConversationID: 2
+        originDialogueID: 26
+        destinationConversationID: 2
+        destinationDialogueID: 5
+        isConnector: 0
+        priority: 2
+      conditionsString: 
+      userScript: 
+      onExecute:
+        m_PersistentCalls:
+          m_Calls: []
+      canvasRect:
+        serializedVersion: 2
+        x: 80
+        y: 470
+        width: 160
+        height: 30
+    - id: 27
+      fields:
+      - title: Title
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Description
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Actor
+        value: 3
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Conversant
+        value: 1
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Menu Text
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Dialogue Text
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Sequence
+        value: 'SendMessage(ShowArtwork, PillarPressurePlate_CloseUp, GameManager);
+
+          SetDialoguePanel(false,
+          immediate);
+
+          Delay(3)->Message(ShowUI);
+
+          required SetDialoguePanel(true)@Message(ShowUI)->Message(Shown);
+
+          Continue()@Message(Shown);'
+        type: 0
+        typeString: CustomFieldType_Text
+      conversationID: 2
+      isRoot: 0
+      isGroup: 0
+      nodeColor: 
+      delaySimStatus: 0
+      falseConditionAction: Block
+      conditionPriority: 2
+      outgoingLinks:
+      - originConversationID: 2
+        originDialogueID: 27
+        destinationConversationID: 2
+        destinationDialogueID: 12
+        isConnector: 0
+        priority: 2
+      conditionsString: 
+      userScript: 
+      onExecute:
+        m_PersistentCalls:
+          m_Calls: []
+      canvasRect:
+        serializedVersion: 2
+        x: 80
+        y: 1142
+        width: 160
+        height: 30
+    - id: 28
+      fields:
+      - title: Title
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Description
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Actor
+        value: 3
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Conversant
+        value: 1
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Menu Text
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Dialogue Text
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Sequence
+        value: 'SendMessage(ShowArtwork, EthanClimbingPillar_CloseUp, GameManager);
+
+          SetDialoguePanel(false,
+          immediate);
+
+          Delay(3)->Message(ShowUI);
+
+          required SetDialoguePanel(true)@Message(ShowUI)->Message(Shown);
+
+          Continue()@Message(Shown);'
+        type: 0
+        typeString: CustomFieldType_Text
+      conversationID: 2
+      isRoot: 0
+      isGroup: 0
+      nodeColor: 
+      delaySimStatus: 0
+      falseConditionAction: Block
+      conditionPriority: 2
+      outgoingLinks:
+      - originConversationID: 2
+        originDialogueID: 28
+        destinationConversationID: 2
+        destinationDialogueID: 17
+        isConnector: 0
+        priority: 2
+      conditionsString: 
+      userScript: 
+      onExecute:
+        m_PersistentCalls:
+          m_Calls: []
+      canvasRect:
+        serializedVersion: 2
+        x: 80
+        y: 1646
+        width: 160
+        height: 30
+    - id: 29
+      fields:
+      - title: Title
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Description
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Actor
+        value: 3
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Conversant
+        value: 1
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Menu Text
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Dialogue Text
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Sequence
+        value: 'SendMessage(ShowArtwork, OpenedDoor_CloseUp, GameManager);
+
+          SetDialoguePanel(false,
+          immediate);
+
+          Delay(3)->Message(ShowUI);
+
+          required SetDialoguePanel(true)@Message(ShowUI)->Message(Shown);
+
+          Continue()@Message(Shown);'
+        type: 0
+        typeString: CustomFieldType_Text
+      conversationID: 2
+      isRoot: 0
+      isGroup: 0
+      nodeColor: 
+      delaySimStatus: 0
+      falseConditionAction: Block
+      conditionPriority: 2
+      outgoingLinks:
+      - originConversationID: 2
+        originDialogueID: 29
+        destinationConversationID: 2
+        destinationDialogueID: 19
+        isConnector: 0
+        priority: 2
+      conditionsString: 
+      userScript: 
+      onExecute:
+        m_PersistentCalls:
+          m_Calls: []
+      canvasRect:
+        serializedVersion: 2
+        x: 80
+        y: 1898
+        width: 160
+        height: 30
     entryGroups: []
-    canvasScrollPosition: {x: 0, y: 1287.3787}
+    canvasScrollPosition: {x: 0, y: 1610.3763}
     canvasZoom: 1.03
   - id: 3
     fields:
@@ -5000,7 +5295,7 @@ MonoBehaviour:
       - originConversationID: 6
         originDialogueID: 0
         destinationConversationID: 6
-        destinationDialogueID: 1
+        destinationDialogueID: 16
         isConnector: 0
         priority: 2
       conditionsString: 
@@ -5068,7 +5363,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 134
+        y: 218.00006
         width: 160
         height: 30
     - id: 2
@@ -5123,7 +5418,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 218
+        y: 302
         width: 160
         height: 30
     - id: 3
@@ -5179,7 +5474,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 302
+        y: 386
         width: 160
         height: 30
     - id: 4
@@ -5234,7 +5529,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 386
+        y: 470
         width: 160
         height: 30
     - id: 5
@@ -5289,7 +5584,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 470
+        y: 554
         width: 160
         height: 30
     - id: 6
@@ -5345,7 +5640,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 554
+        y: 638
         width: 160
         height: 30
     - id: 7
@@ -5400,7 +5695,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 638
+        y: 722
         width: 160
         height: 30
     - id: 8
@@ -5456,7 +5751,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 722
+        y: 806
         width: 160
         height: 30
     - id: 9
@@ -5512,7 +5807,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 806
+        y: 890
         width: 160
         height: 30
     - id: 10
@@ -5567,7 +5862,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 890
+        y: 974
         width: 160
         height: 30
     - id: 11
@@ -5623,7 +5918,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 974
+        y: 1058
         width: 160
         height: 30
     - id: 12
@@ -5677,8 +5972,8 @@ MonoBehaviour:
           m_Calls: []
       canvasRect:
         serializedVersion: 2
-        x: 79.26741
-        y: 1058
+        x: 80
+        y: 1142
         width: 160
         height: 30
     - id: 13
@@ -5733,7 +6028,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 1142
+        y: 1226
         width: 160
         height: 30
     - id: 14
@@ -5789,7 +6084,7 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 1226.7325
+        y: 1310
         width: 160
         height: 30
     - id: 15
@@ -5838,12 +6133,74 @@ MonoBehaviour:
       canvasRect:
         serializedVersion: 2
         x: 80
-        y: 1312.9303
+        y: 1394
+        width: 160
+        height: 30
+    - id: 16
+      fields:
+      - title: Title
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Description
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Actor
+        value: 3
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Conversant
+        value: 2
+        type: 5
+        typeString: CustomFieldType_Actor
+      - title: Menu Text
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Dialogue Text
+        value: 
+        type: 0
+        typeString: CustomFieldType_Text
+      - title: Sequence
+        value: 'SetDialoguePanel(false, immediate);
+
+          Delay(2)->Message(ShowUI);
+
+          required
+          SetDialoguePanel(true)@Message(ShowUI)->Message(Shown);
+
+          Continue()@Message(Shown);'
+        type: 0
+        typeString: CustomFieldType_Text
+      conversationID: 6
+      isRoot: 0
+      isGroup: 0
+      nodeColor: 
+      delaySimStatus: 0
+      falseConditionAction: Block
+      conditionPriority: 2
+      outgoingLinks:
+      - originConversationID: 6
+        originDialogueID: 16
+        destinationConversationID: 6
+        destinationDialogueID: 1
+        isConnector: 0
+        priority: 2
+      conditionsString: 
+      userScript: 
+      onExecute:
+        m_PersistentCalls:
+          m_Calls: []
+      canvasRect:
+        serializedVersion: 2
+        x: 80
+        y: 134
         width: 160
         height: 30
     entryGroups: []
-    canvasScrollPosition: {x: 0, y: 1129.6704}
-    canvasZoom: 0.91
+    canvasScrollPosition: {x: 0, y: 0}
+    canvasZoom: 1.06
   - id: 7
     fields:
     - title: Title

@@ -241,6 +241,7 @@ MonoBehaviour:
   currentNode: {fileID: 0}
   _mouseIconController: {fileID: 883936549}
   _inventory: {fileID: 0}
+  _menuFunctions: {fileID: 0}
 --- !u!1 &1008580579
 GameObject:
   m_ObjectHideFlags: 0
@@ -411,6 +412,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1516781232 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 278961306887258881, guid: 274666a2e7d1ec64d85bd41352ea81e5, type: 3}
+  m_PrefabInstance: {fileID: 4157418269572426921}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1360375efe462cd4ab520d1661206035, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp-firstpass::PixelCrushers.DialogueSystem.Wrappers.TextMeshProTypewriterEffect
 --- !u!1 &1565203928
 GameObject:
   m_ObjectHideFlags: 0
@@ -675,6 +687,17 @@ MonoBehaviour:
   m_ShadowLayerMask: 1
   m_RenderingLayers: 1
   m_ShadowRenderingLayers: 1
+--- !u!114 &1949523281 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2472347285128357053, guid: 274666a2e7d1ec64d85bd41352ea81e5, type: 3}
+  m_PrefabInstance: {fileID: 4157418269572426921}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 73ee3d99442035942b6dd1ede25ff7cd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp-firstpass::PixelCrushers.DialogueSystem.Wrappers.StandardUIContinueButtonFastForward
 --- !u!1001 &4157418269572426921
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -690,6 +713,14 @@ PrefabInstance:
     - target: {fileID: 1147787040952219138, guid: 274666a2e7d1ec64d85bd41352ea81e5, type: 3}
       propertyPath: m_IsActive
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2472347285128357053, guid: 274666a2e7d1ec64d85bd41352ea81e5, type: 3}
+      propertyPath: typewriterEffect
+      value: 
+      objectReference: {fileID: 1516781232}
+    - target: {fileID: 2472347285128357053, guid: 274666a2e7d1ec64d85bd41352ea81e5, type: 3}
+      propertyPath: continueSubtitlePanel
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2695815501995850033, guid: 274666a2e7d1ec64d85bd41352ea81e5, type: 3}
       propertyPath: m_Name
@@ -735,12 +766,42 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4775201771720346984, guid: 274666a2e7d1ec64d85bd41352ea81e5, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4775201771720346984, guid: 274666a2e7d1ec64d85bd41352ea81e5, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1949523281}
+    - target: {fileID: 4775201771720346984, guid: 274666a2e7d1ec64d85bd41352ea81e5, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnFastForward
+      objectReference: {fileID: 0}
+    - target: {fileID: 4775201771720346984, guid: 274666a2e7d1ec64d85bd41352ea81e5, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: PixelCrushers.DialogueSystem.Wrappers.StandardUIContinueButtonFastForward,
+        Assembly-CSharp-firstpass
+      objectReference: {fileID: 0}
+    - target: {fileID: 4775201771720346984, guid: 274666a2e7d1ec64d85bd41352ea81e5, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 5847689798633220235, guid: 274666a2e7d1ec64d85bd41352ea81e5, type: 3}
+      propertyPath: subtitleText.m_textMeshProUGUI
+      value: 
+      objectReference: {fileID: 0}
+    - target: {fileID: 7698363380007528226, guid: 274666a2e7d1ec64d85bd41352ea81e5, type: 3}
+      propertyPath: onUseKeyboard.m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8209016052105909770, guid: 274666a2e7d1ec64d85bd41352ea81e5, type: 3}
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 4856090778984145174, guid: 274666a2e7d1ec64d85bd41352ea81e5, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 274666a2e7d1ec64d85bd41352ea81e5, type: 3}

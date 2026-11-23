@@ -39,7 +39,7 @@ public class MenuFunctions : MonoBehaviour
     /// </summary>
     public void NewScene(string nameOfScene)
     {
-        SceneManager.LoadScene(nameOfScene);
+        LoadingScreen.LoadScene(nameOfScene);
     }
 
     /// <summary>
