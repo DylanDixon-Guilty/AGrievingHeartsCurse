@@ -41,6 +41,8 @@ public class MenuFunctions : MonoBehaviour
     /// </summary>
     public void NewScene(string nameOfScene)
     {
+        Time.timeScale = 1.0f;
+        isPaused = false;
         LoadingScreen.LoadScene(nameOfScene);
     }
 
@@ -75,7 +77,7 @@ public class MenuFunctions : MonoBehaviour
     }
 
     /// <summary>
-    /// When the player presses the Options button, go to the Options page
+    /// When the player presses the Options button, go to Options
     /// </summary>
     public void GoToOptions()
     {

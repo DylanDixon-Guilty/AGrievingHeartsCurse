@@ -4,7 +4,7 @@ using UnityEngine;
 /// <summary>
 /// Help set where the Speech Bubbles will sit for a cutscene
 /// </summary>
-[CustomEditor(typeof(CutSceneShot))]
+[CustomEditor(typeof(CutSceneShotEditor))]
 public class CutSceneShotEditor : Editor
 {
     // Temporary reference only; it is not saved into the asset.

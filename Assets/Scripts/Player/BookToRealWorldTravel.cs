@@ -14,6 +14,7 @@ public class BookToRealWorldTravel : MonoBehaviour
     [SerializeField] private bool bypassTravelUnlock = true;
     [SerializeField] private PlayerInteraction _playerInteraction;
     [SerializeField] private Inventory _inventory;
+    [SerializeField] private MenuFunctions _menuFunctions;
 
     private float tabHoldTimer;
     private bool travelRequestHandled;
@@ -85,6 +86,8 @@ public class BookToRealWorldTravel : MonoBehaviour
 
         _inventory.SaveInventoryState(); //Saves the inventory of the player before leaving the scene
 
+        Time.timeScale = 1.0f;
+        _menuFunctions.isPaused = false;
         LoadingScreen.LoadScene("Ethan'sHouse");
     }
 

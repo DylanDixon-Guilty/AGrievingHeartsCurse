@@ -6114,7 +6114,7 @@ MonoBehaviour:
         type: 0
         typeString: CustomFieldType_Text
       - title: Sequence
-        value: SendMessage(LoadScene,Level01(Chapter01)|MaleGolemRoom_Part2,GameManager);
+        value: SendMessage(LoadScene,Chapter01|MaleGolemRoom_Part2,GameManager);
         type: 0
         typeString: CustomFieldType_Text
       conversationID: 6
@@ -6199,7 +6199,7 @@ MonoBehaviour:
         width: 160
         height: 30
     entryGroups: []
-    canvasScrollPosition: {x: 0, y: 0}
+    canvasScrollPosition: {x: 0, y: 1232.7043}
     canvasZoom: 1.06
   - id: 7
     fields:

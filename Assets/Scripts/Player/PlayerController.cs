@@ -1,7 +1,7 @@
+using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
-using TMPro;
+using System.Collections;
 
 /// <summary>
 /// Handles player movement in the real world (Ethan's House) along with interactions with reference objects and the scrapbook
@@ -9,6 +9,8 @@ using TMPro;
 [RequireComponent(typeof(CharacterController))]
 public class PlayerController : MonoBehaviour
 {
+    [SerializeField] private MenuFunctions _menuFunctions;
+
     [Header("Movement")]
     [SerializeField] private float moveSpeed = 8f;
     [SerializeField] private float gravity = -9f;
@@ -30,20 +32,20 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private GameObject pickupPrompt;
     [SerializeField] private TMP_Text pickupPromptText;
 
-    private CharacterController characterController;
+    private CharacterController _characterController;
     private float verticalVelocity;
     private float cameraPitch;
 
     private void Awake()
     {
-        characterController = GetComponent<CharacterController>();
+        _characterController = GetComponent<CharacterController>();
+        Cursor.lockState = CursorLockMode.Locked;
+        Cursor.visible = false;
     }
 
     private void Start()
     {
         pickupPrompt.SetActive(false);
-        Cursor.lockState = CursorLockMode.Locked;
-        Cursor.visible = false;
     }
 
     private void Update()
@@ -86,12 +88,12 @@ public class PlayerController : MonoBehaviour
 
         Vector3 _movement = transform.right * _movementInput.x + transform.forward * _movementInput.y;
 
-        if (characterController.isGrounded && verticalVelocity < 0f)
+        if (_characterController.isGrounded && verticalVelocity < 0f)
         {
             verticalVelocity = -2f;
         }
 
-        if (characterController.isGrounded && Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)
+        if (_characterController.isGrounded && Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame)
         {
             verticalVelocity = Mathf.Sqrt(jumpHeight * -2f * gravity);
         }
@@ -99,7 +101,7 @@ public class PlayerController : MonoBehaviour
         verticalVelocity += gravity * Time.deltaTime;
 
         _movement.y = verticalVelocity;
-        characterController.Move(_movement * moveSpeed * Time.deltaTime);
+        _characterController.Move(_movement * moveSpeed * Time.deltaTime);
     }
 
     /// <summary>
@@ -138,18 +140,18 @@ public class PlayerController : MonoBehaviour
     /// </summary>
     private void HandleCursor()
     {
-        if (Keyboard.current == null)
-        {
-            return;
-        }
-
-        if (Keyboard.current.escapeKey.wasPressedThisFrame)
+        if (Keyboard.current.escapeKey.wasPressedThisFrame && _menuFunctions.isPaused)
         {
             Cursor.lockState = CursorLockMode.None;
             Cursor.visible = true;
         }
 
-        if (Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame && Cursor.lockState != CursorLockMode.Locked)
+        if (Mouse.current.leftButton.wasPressedThisFrame && Cursor.lockState != CursorLockMode.Locked && !_menuFunctions.isPaused)
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
+        else if (Cursor.lockState != CursorLockMode.Locked && Keyboard.current.escapeKey.wasPressedThisFrame && !_menuFunctions.isPaused)
         {
             Cursor.lockState = CursorLockMode.Locked;
             Cursor.visible = false;
@@ -258,6 +260,8 @@ public class PlayerController : MonoBehaviour
             return;
         }
 
+        Time.timeScale = 1.0f;
+        _menuFunctions.isPaused = false;
         LoadingScreen.LoadScene(_returnScene);
     }
 }
