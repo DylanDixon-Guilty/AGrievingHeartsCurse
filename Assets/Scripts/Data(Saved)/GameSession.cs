@@ -27,6 +27,7 @@ public class GameSession : MonoBehaviour
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
+            Debug.Log("GameSession has been deleted");
             return;
         }
 

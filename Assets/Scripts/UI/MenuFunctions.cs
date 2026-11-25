@@ -9,7 +9,9 @@ using UnityEngine.UI;
 /// </summary>
 public class MenuFunctions : MonoBehaviour
 {
-    [SerializeField] private GameObject playerInteractionUI; // The UI that houses the backpack, inventory, and backarrow
+    [Tooltip("(Only assign if Main UI is in Scene)")]
+    [SerializeField] private GameObject playerInteractionUI; // The UI that housed in the Main UI
+    
     [SerializeField] private GameObject pauseMenu;
     [SerializeField] private GameObject selectionMenu; // The default page for the pauseMenu
     [SerializeField] private GameObject optionsMenu;
@@ -89,6 +91,11 @@ public class MenuFunctions : MonoBehaviour
     {
         optionsMenu.SetActive(false);
         selectionMenu.SetActive(true);
+    }
+
+    public void ExitGame()
+    {
+        Application.Quit();
     }
 
     /// <summary>

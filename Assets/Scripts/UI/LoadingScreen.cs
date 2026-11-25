@@ -72,7 +72,7 @@ public class LoadingScreen : MonoBehaviour
         while (!_operation.isDone) yield return null;
 
         // Give the destination scene time to initialize
-        yield return new WaitForSeconds(_bufferTime);
+        yield return new WaitForSecondsRealtime(_bufferTime);
 
         // Prevent a held click from carrying into gameplay
         while (Mouse.current != null && Mouse.current.leftButton.isPressed) yield return null;
