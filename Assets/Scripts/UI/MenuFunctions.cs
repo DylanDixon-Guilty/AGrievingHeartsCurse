@@ -1,7 +1,6 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
-using UnityEngine.SceneManagement;
 using UnityEngine.Audio;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 /// <summary>
@@ -11,7 +10,7 @@ public class MenuFunctions : MonoBehaviour
 {
     [Tooltip("(Only assign if Main UI is in Scene)")]
     [SerializeField] private GameObject playerInteractionUI; // The UI that housed in the Main UI
-    
+
     [SerializeField] private GameObject pauseMenu;
     [SerializeField] private GameObject selectionMenu; // The default page for the pauseMenu
     [SerializeField] private GameObject optionsMenu;
@@ -73,26 +72,7 @@ public class MenuFunctions : MonoBehaviour
 
             }
         }
-        
-    }
 
-    /// <summary>
-    /// When the player presses the Options button, go to Options
-    /// </summary>
-    public void GoToOptions()
-    {
-        selectionMenu.SetActive(false);
-        optionsMenu.SetActive(true);
-    }
-
-    /// <summary>
-    /// If the presses the back arrow, go back to the Selection menu
-    /// REMINDER: THIS FUNCTION MAY CHANGE LATER
-    /// </summary>
-    public void GoBack()
-    {
-        optionsMenu.SetActive(false);
-        selectionMenu.SetActive(true);
     }
 
     public void ExitGame()

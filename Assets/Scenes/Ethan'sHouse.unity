@@ -100130,6 +100130,7 @@ GameObject:
   - component: {fileID: 1266437033}
   - component: {fileID: 1266437032}
   - component: {fileID: 1266437031}
+  - component: {fileID: 1266437034}
   m_Layer: 5
   m_Name: OptionsButton
   m_TagString: Untagged
@@ -100201,9 +100202,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1357046242}
-        m_TargetAssemblyTypeName: MenuFunctions, Assembly-CSharp
-        m_MethodName: GoToOptions
+      - m_Target: {fileID: 1266437034}
+        m_TargetAssemblyTypeName: ObjectSwitcher, Assembly-CSharp
+        m_MethodName: Swap
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -100251,6 +100252,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1266437029}
   m_CullTransparentMesh: 1
+--- !u!114 &1266437034
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1266437029}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 436efa621e24e2d45afa9882964d9e8a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectSwitcher
+  objectToBeFalse: {fileID: 1518964685}
+  objectToBeTrue: {fileID: 1446465046}
 --- !u!1 &1293405063
 GameObject:
   m_ObjectHideFlags: 0
@@ -114195,6 +114210,7 @@ GameObject:
   - component: {fileID: 2033261414}
   - component: {fileID: 2033261413}
   - component: {fileID: 2033261412}
+  - component: {fileID: 2033261415}
   m_Layer: 5
   m_Name: BackButton
   m_TagString: Untagged
@@ -114266,9 +114282,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 1357046242}
-        m_TargetAssemblyTypeName: MenuFunctions, Assembly-CSharp
-        m_MethodName: GoBack
+      - m_Target: {fileID: 2033261415}
+        m_TargetAssemblyTypeName: ObjectSwitcher, Assembly-CSharp
+        m_MethodName: Swap
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -114316,6 +114332,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2033261410}
   m_CullTransparentMesh: 1
+--- !u!114 &2033261415
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2033261410}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 436efa621e24e2d45afa9882964d9e8a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ObjectSwitcher
+  objectToBeFalse: {fileID: 1446465046}
+  objectToBeTrue: {fileID: 1518964685}
 --- !u!1 &2041430478
 GameObject:
   m_ObjectHideFlags: 0

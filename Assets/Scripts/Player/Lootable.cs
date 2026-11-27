@@ -79,5 +79,4 @@ public class Lootable : MonoBehaviour
 
         Destroy(gameObject);
     }
-
 }
