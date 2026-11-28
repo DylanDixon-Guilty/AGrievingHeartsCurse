@@ -49,6 +49,8 @@ public class SaveSlotManager : MonoBehaviour
     /// </summary>
     public void SelectSlot(int _slotIndex)
     {
+        Debug.Log($"SaveSlotManager: SelectSlot() was called. Slot index: {_slotIndex}, Mode: {currentSelectionMode}");
+
         if (!IsValidSlot(_slotIndex))
         {
             Debug.LogWarning($"SaveSlotManager: Invalid slot index {_slotIndex}.");
@@ -65,6 +67,8 @@ public class SaveSlotManager : MonoBehaviour
             }
 
             Debug.Log($"SaveSlotManager: Starting a new session in Slot {_slotIndex + 1}.");
+            
+            // REMINDER: Change to CutScenes when that cutscene-conversation is available
             LoadingScreen.LoadScene("Chapter01");
         }
         else
