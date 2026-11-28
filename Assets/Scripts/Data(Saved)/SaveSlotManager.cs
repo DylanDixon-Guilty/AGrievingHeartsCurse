@@ -37,6 +37,7 @@ public class SaveSlotManager : MonoBehaviour
 
     /// <summary>
     /// Sets whether the player is creating or continuing a session
+    /// True means the player presses Start. False means the player clicked Continue
     /// </summary>
     public void SetSelectionMode(bool _newSession)
     {
@@ -56,7 +57,6 @@ public class SaveSlotManager : MonoBehaviour
 
         if (currentSelectionMode == SlotSelectionMode.NewSession)
         {
-            // TODO: Replace this with your actual starting chapter.
             string _startingChapter = "Chapter 1";
 
             if (!CreateNewSlot(_slotIndex, _startingChapter))
@@ -65,8 +65,7 @@ public class SaveSlotManager : MonoBehaviour
             }
 
             Debug.Log($"SaveSlotManager: Starting a new session in Slot {_slotIndex + 1}.");
-
-            // Scene transition will be connected later.
+            LoadingScreen.LoadScene("Chapter01");
         }
         else
         {
@@ -77,9 +76,22 @@ public class SaveSlotManager : MonoBehaviour
                 return;
             }
 
+            if (GameSession.Instance == null)
+            {
+                Debug.LogError("SaveSlotManager: Cannot restore save because GameSession.Instance is missing.");
+                return;
+            }
+
+            GameSession.Instance.RestoreFromSaveData(_saveData);
             Debug.Log($"SaveSlotManager: Continuing Slot {_slotIndex + 1}.");
 
-            // Loading the saved gameplay progress will be connected later.
+            if (string.IsNullOrWhiteSpace(_saveData.currentScene))
+            {
+                Debug.LogError("SaveSlotManager: No saved scene was found.");
+                return;
+            }
+
+            LoadingScreen.LoadScene(_saveData.currentScene);
         }
     }
 
@@ -131,7 +143,17 @@ public class SaveSlotManager : MonoBehaviour
             return false;
         }
 
-        SaveData _newSave = new SaveData(_slotIndex, _startingChapter);
+        if (GameSession.Instance == null)
+        {
+            Debug.LogError("SaveSlotManager: Cannot create a new session because GameSession.Instance is missing.");
+            return false;
+        }
+
+        // Clear any previous session information
+        GameSession.Instance.ClearAllData();
+
+        // Create a fresh save using the current GameSession
+        SaveData _newSave = GameSession.Instance.CreateSaveData(_slotIndex, _startingChapter);
 
         if (!WriteSaveFile(_newSave))
         {
@@ -185,6 +207,50 @@ public class SaveSlotManager : MonoBehaviour
             Debug.LogError($"SaveSlotManager: Failed to load Slot {_slotIndex + 1}. {_exception.Message}");
             return null;
         }
+    }
+
+    /// <summary>
+    /// Saves the current GameSession to the active save slot
+    /// If no chapter name is provided, the existing chapter name is preserved
+    /// </summary>
+    public bool SaveCurrentSession(string _chapterName = null)
+    {
+        if (activeSlotIndex == -1)
+        {
+            Debug.LogWarning("SaveSlotManager: Cannot save because no save slot is active.");
+            return false;
+        }
+
+        if (GameSession.Instance == null)
+        {
+            Debug.LogError("SaveSlotManager: Cannot save because GameSession.Instance is missing.");
+            return false;
+        }
+
+        // Preserve the existing chapter name unless a new one is provided
+        if (string.IsNullOrWhiteSpace(_chapterName))
+        {
+            SaveData _existingSave = GetSlotInfo(activeSlotIndex);
+
+            if (_existingSave == null)
+            {
+                Debug.LogWarning("SaveSlotManager: Could not retrieve existing save information.");
+                return false;
+            }
+
+            _chapterName = _existingSave.chapterName;
+        }
+
+        // Create an updated snapshot of the current session
+        SaveData _saveData = GameSession.Instance.CreateSaveData(activeSlotIndex, _chapterName);
+
+        if (!WriteSaveFile(_saveData))
+        {
+            return false;
+        }
+
+        Debug.Log($"SaveSlotManager: Saved current session to Slot {activeSlotIndex + 1}.");
+        return true;
     }
 
     /// <summary>

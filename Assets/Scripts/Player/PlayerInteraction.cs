@@ -236,6 +236,41 @@ public class PlayerInteraction : MonoBehaviour
     }
 
     /// <summary>
+    /// Saves the player's current scrapbook location permanentally save data
+    /// </summary>
+    public void SavePermanentNavigationState()
+    {
+        if (GameSession.Instance == null)
+        {
+            Debug.LogWarning("PlayerInteraction: GameSession was not found.");
+            return;
+        }
+
+        Transform _nodeToSave = currentNode != null ? currentNode : defaultPosition;
+
+        if (_nodeToSave == null)
+        {
+            Debug.LogWarning("PlayerInteraction: No camera node is available to save.");
+            return;
+        }
+
+        List<string> _nodeNames = new List<string>();
+
+        foreach (Transform _node in _nodeHistory)
+        {
+            if (_node != null)
+            {
+                _nodeNames.Add(_node.name);
+            }
+        }
+
+        string _currentScene = UnityEngine.SceneManagement.SceneManager.GetActiveScene().name;
+
+        GameSession.Instance.SetSavedNavigationState(_currentScene, _nodeToSave.name, _nodeNames);
+        Debug.Log($"Saved permanent navigation: Scene = {_currentScene}, Node = {_nodeToSave.name}, History Count = {_nodeNames.Count}");
+    }
+
+    /// <summary>
     /// Restores the saved scrapbook camera node and navigation history
     /// </summary>
     private bool RestoreNavigationState()
@@ -270,8 +305,7 @@ public class PlayerInteraction : MonoBehaviour
 
         _nodeHistory.Clear();
 
-        List<string> savedNodeNames =
-            GameSession.Instance.ReturnNodeHistory;
+        List<string> savedNodeNames = GameSession.Instance.ReturnNodeHistory;
 
         // Stack enumerates from top to bottom, so push in reverse order
         for (int i = savedNodeNames.Count - 1; i >= 0; i--)
@@ -289,9 +323,7 @@ public class PlayerInteraction : MonoBehaviour
         }
 
         Debug.Log($"Restored scrapbook navigation: Node = {savedNodeName}, " + $"History Count = {_nodeHistory.Count}");
-
         GameSession.Instance.ClearSessionData();
-
         return true;
     }
 }

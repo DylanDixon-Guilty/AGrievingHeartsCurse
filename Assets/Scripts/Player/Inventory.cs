@@ -150,6 +150,7 @@ public class Inventory : MonoBehaviour
                 _items[i] = _item;
 
                 RefreshInventoryUI();
+                SaveInventoryState();
 
                 Debug.Log($"Added {_item.ItemName} to inventory slot {i + 1}.");
 
@@ -160,6 +161,45 @@ public class Inventory : MonoBehaviour
         Debug.LogWarning("Inventory is full. Could not add item.");
         return false;
 
+    }
+
+    /// <summary>
+    /// Removes the first matching item from the player's inventory
+    /// </summary>
+    public bool RemoveItem(string _itemName)
+    {
+        if (string.IsNullOrWhiteSpace(_itemName))
+        {
+            Debug.LogWarning("Inventory: Cannot remove an item with an empty name.");
+            return false;
+        }
+
+        for (int i = 0; i < _items.Length; i++)
+        {
+            if (_items[i] != null && _items[i].ItemName == _itemName)
+            {
+                ItemsData _removedItem = _items[i];
+
+                // Clear the selected item if it is being removed
+                if (_selectedItem == _removedItem)
+                {
+                    _selectedItem = null;
+                    _mouseIconController.ClearHeldItem();
+                }
+
+                _items[i] = null;
+
+                CompactInventory();
+                RefreshInventoryUI();
+                SaveInventoryState();
+
+                Debug.Log($"Removed {_removedItem.ItemName} from inventory.");
+                return true;
+            }
+        }
+
+        Debug.LogWarning($"Inventory: Could not remove '{_itemName}' because it was not found.");
+        return false;
     }
 
     /// <summary>
@@ -512,7 +552,7 @@ public class Inventory : MonoBehaviour
         // Compact the inventory so there are no gaps
         CompactInventory();
 
-        // Find the next available slot.
+        // Find the next available slot
         for (int i = 0; i < _items.Length; i++)
         {
             if (_items[i] == null)
@@ -523,7 +563,7 @@ public class Inventory : MonoBehaviour
         }
 
         RefreshInventoryUI();
-
+        SaveInventoryState();
         Debug.Log($"Created {_recipe.resultItem.ItemName}.");
 
         ExitCombineMode();
@@ -718,7 +758,7 @@ public class Inventory : MonoBehaviour
 
         System.Array.Copy(savedItems, _items, _items.Length);
 
-        // Clear temporary selection and combination state.
+        // Clear temporary selection and combination state
         _selectedItem = null;
         combinationSlots.Clear();
         isCombineMode = false;
@@ -730,10 +770,7 @@ public class Inventory : MonoBehaviour
         }
 
         _mouseIconController.ClearHeldItem();
-
         RefreshInventoryUI();
-
         Debug.Log("Inventory contents restored.");
-
     }
 }

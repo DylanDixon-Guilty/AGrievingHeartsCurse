@@ -54,6 +54,22 @@ public class LoadingScreen : MonoBehaviour
             return;
         }
 
+        // Save the current session before leaving the scene
+        if (SaveSlotManager.Instance != null &&
+            SaveSlotManager.Instance.GetActiveSlotIndex() != -1)
+        {
+            // Update the permanent location if this is a scrapbook gameplay scene
+            PlayerInteraction _playerInteraction = FindFirstObjectByType<PlayerInteraction>();
+
+            if (_playerInteraction != null)
+            {
+                _playerInteraction.SavePermanentNavigationState();
+            }
+
+            // Write the current GameSession to the active save slot
+            SaveSlotManager.Instance.SaveCurrentSession();
+        }
+
         IsTransitioning = true;
         _controller.StartCoroutine(_controller.LoadSceneRoutine(_sceneName));
     }

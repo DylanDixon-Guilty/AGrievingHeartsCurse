@@ -92,7 +92,6 @@ public class CutSceneController : MonoBehaviour
 
         // Create the UI assigned to this scene
         GameObject newDialogueUI = Instantiate(dialogueUIPrefab, managerCanvas.transform, false);
-
         // Switch Pixel Crushers to the newly instantiated UI
         DialogueManager.UseDialogueUI(newDialogueUI);
 
@@ -233,7 +232,6 @@ public class CutSceneController : MonoBehaviour
     private bool FindSpeechBubbles(GameObject _dialogueUI)
     {
         Transform normalPanel = _dialogueUI.transform.Find("Dialogue-Panel/SpeechBubbleNormal-Panel/SpeechBubble");
-
         Transform reversedPanel = _dialogueUI.transform.Find("Dialogue-Panel/SpeechBubbleReversed-Panel/SpeechBubble");
 
         if (normalPanel == null || reversedPanel == null)
@@ -273,7 +271,6 @@ public class CutSceneController : MonoBehaviour
             CutsceneLaunchData.SetReturnConversation(null);
             Debug.Log("No return conversation was provided.");
         }
-
 
         DialogueManager.StopConversation();
         LoadingScreen.LoadScene(_sceneName);
