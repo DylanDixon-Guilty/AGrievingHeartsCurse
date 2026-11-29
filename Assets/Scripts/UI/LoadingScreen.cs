@@ -33,8 +33,7 @@ public class LoadingScreen : MonoBehaviour
     /// </summary>
     public static void LoadScene(string _sceneName)
     {
-        if (IsTransitioning)
-            return;
+        if (IsTransitioning) return;
 
         GameObject _prefab = Resources.Load<GameObject>("LoadingScreen");
 

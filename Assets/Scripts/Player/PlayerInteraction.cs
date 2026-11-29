@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using Unity.VisualScripting.Antlr3.Runtime;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -43,7 +44,7 @@ public class PlayerInteraction : MonoBehaviour
     {
         if (_menuFunctions != null)
         {
-            if (LoadingScreen.IsTransitioning || _menuFunctions.isPaused) //Checks to see if the player is in a dialogue or in between switching scenes
+            if (LoadingScreen.IsTransitioning || _menuFunctions.isPaused || ConfirmationPage.IsOpen) //Checks to see if the player is in a dialogue or in between switching scenes
             {
                 _mouseIconController.SetCursor(MouseIconType.Default);
                 return;

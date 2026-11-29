@@ -10,7 +10,6 @@ public class SaveSlotManager : MonoBehaviour
     public static SaveSlotManager Instance { get; private set; }
 
     private const int TOTAL_SAVE_SLOTS = 3;
-
     private int activeSlotIndex = -1;
 
     public enum SlotSelectionMode
@@ -20,6 +19,7 @@ public class SaveSlotManager : MonoBehaviour
     }
 
     private SlotSelectionMode currentSelectionMode;
+    public bool IsNewSessionMode => currentSelectionMode == SlotSelectionMode.NewSession;
 
     private string SaveDirectory => Application.persistentDataPath;
 
