@@ -15,6 +15,10 @@ public class MenuFunctions : MonoBehaviour
     [SerializeField] private GameObject selectionMenu; // The default page for the pauseMenu
     [SerializeField] private GameObject optionsMenu;
 
+    [Header("Save Slot Menu")]
+    [Tooltip("Only assigned in the MainMenu Scene")]
+    [SerializeField] private SaveSlotMenuUI saveSlotMenuUI;
+
     [Header("Audio Settings")]
     [SerializeField] private AudioMixer audioMixer;
     [SerializeField] private Slider masterSlider;
@@ -73,6 +77,58 @@ public class MenuFunctions : MonoBehaviour
             }
         }
 
+    }
+
+    /// <summary>
+    /// Sets the save slot menu to New Session mode
+    /// </summary>
+    public void StartNewSession()
+    {
+        if (SaveSlotManager.Instance == null)
+        {
+            Debug.LogWarning("MenuFunctions: SaveSlotManager.Instance was not found.");
+            return;
+        }
+
+        SaveSlotManager.Instance.SetSelectionMode(true);
+
+        if (saveSlotMenuUI != null)
+        {
+            saveSlotMenuUI.RefreshSlots(true);
+        }
+    }
+
+    /// <summary>
+    /// Sets the save slot menu to Continue Session mode
+    /// </summary>
+    public void ContinueSession()
+    {
+        if (SaveSlotManager.Instance == null)
+        {
+            Debug.LogWarning("MenuFunctions: SaveSlotManager.Instance was not found.");
+            return;
+        }
+
+        SaveSlotManager.Instance.SetSelectionMode(false);
+
+        if (saveSlotMenuUI != null)
+        {
+            saveSlotMenuUI.RefreshSlots(false);
+        }
+    }
+
+    /// <summary>
+    /// Forwards the selected save slot to the persistent SaveSlotManager
+    /// </summary>
+    public void SelectSaveSlot(int _slotIndex)
+    {
+        if (SaveSlotManager.Instance == null)
+        {
+            Debug.LogWarning("MenuFunctions: SaveSlotManager.Instance was not found.");
+            return;
+        }
+
+        SaveSlotManager.Instance.SelectSlot(_slotIndex);
     }
 
     public void ExitGame()

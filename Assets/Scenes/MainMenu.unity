@@ -227,8 +227,8 @@ RectTransform:
   m_GameObject: {fileID: 14108636}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.1, y: 1.1, z: 1.1}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 276894985}
   m_Father: {fileID: 1427227095}
@@ -410,15 +410,15 @@ RectTransform:
   m_GameObject: {fileID: 119305374}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.1, y: 1.1, z: 1.1}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1089049203}
   m_Father: {fileID: 1128876149}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -474.1147, y: 266.89273}
+  m_AnchoredPosition: {x: -474.1147, y: 272.7499}
   m_SizeDelta: {x: 510.58, y: 144.3507}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &119305376
@@ -751,8 +751,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 3.5227356, y: 0}
+  m_SizeDelta: {x: -52.0454, y: -51.3636}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &150184198
 MonoBehaviour:
@@ -801,8 +801,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 60
-  m_fontSizeBase: 60
+  m_fontSize: 46
+  m_fontSizeBase: 46
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 0
@@ -818,7 +818,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 0
+  m_TextWrappingMode: 1
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -1089,8 +1089,8 @@ RectTransform:
   m_GameObject: {fileID: 231590811}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.1, y: 1.1, z: 1.1}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1441881244}
   m_Father: {fileID: 1128876149}
@@ -1390,8 +1390,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -0.7954712, y: 0}
+  m_SizeDelta: {x: -89.3182, y: -40}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &290286047
 MonoBehaviour:
@@ -1440,8 +1440,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 60
-  m_fontSizeBase: 60
+  m_fontSize: 46
+  m_fontSizeBase: 46
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 0
@@ -1457,7 +1457,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 0
+  m_TextWrappingMode: 1
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -2484,8 +2484,8 @@ RectTransform:
   m_GameObject: {fileID: 667723960}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.1, y: 1.1, z: 1.1}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 368100927}
   m_Father: {fileID: 1128876149}
@@ -2551,10 +2551,10 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 205085979}
-        m_TargetAssemblyTypeName: SaveSlotManager, Assembly-CSharp
-        m_MethodName: SetSelectionMode
-        m_Mode: 6
+      - m_Target: {fileID: 1677776346}
+        m_TargetAssemblyTypeName: MenuFunctions, Assembly-CSharp
+        m_MethodName: StartNewSession
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -2782,8 +2782,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
+  m_AnchoredPosition: {x: -8.636383, y: 2.8409119}
+  m_SizeDelta: {x: -76.8181, y: -42.5}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &736298534
 MonoBehaviour:
@@ -2832,8 +2832,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 60
-  m_fontSizeBase: 60
+  m_fontSize: 46
+  m_fontSizeBase: 46
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 0
@@ -2849,7 +2849,7 @@ MonoBehaviour:
   m_lineSpacingMax: 0
   m_paragraphSpacing: 0
   m_charWidthMaxAdj: 0
-  m_TextWrappingMode: 0
+  m_TextWrappingMode: 1
   m_wordWrappingRatios: 0.4
   m_overflowMode: 0
   m_linkedTextComponent: {fileID: 0}
@@ -3337,8 +3337,8 @@ RectTransform:
   m_GameObject: {fileID: 952816868}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.1, y: 1.1, z: 1.1}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 290286046}
   m_Father: {fileID: 1427227095}
@@ -3392,9 +3392,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 205085979}
-        m_TargetAssemblyTypeName: SaveSlotManager, Assembly-CSharp
-        m_MethodName: SelectSlot
+      - m_Target: {fileID: 1677776346}
+        m_TargetAssemblyTypeName: MenuFunctions, Assembly-CSharp
+        m_MethodName: SelectSaveSlot
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -4751,8 +4751,8 @@ RectTransform:
   m_GameObject: {fileID: 1489594098}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.1, y: 1.1, z: 1.1}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 405728948}
   m_Father: {fileID: 1128876149}
@@ -4818,10 +4818,10 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 205085979}
-        m_TargetAssemblyTypeName: SaveSlotManager, Assembly-CSharp
-        m_MethodName: SetSelectionMode
-        m_Mode: 6
+      - m_Target: {fileID: 1677776346}
+        m_TargetAssemblyTypeName: MenuFunctions, Assembly-CSharp
+        m_MethodName: ContinueSession
+        m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -5321,6 +5321,7 @@ GameObject:
   - component: {fileID: 1677776346}
   - component: {fileID: 1677776348}
   - component: {fileID: 1677776347}
+  - component: {fileID: 1677776349}
   m_Layer: 5
   m_Name: MainMenu_Canvas
   m_TagString: Untagged
@@ -5431,6 +5432,7 @@ MonoBehaviour:
   pauseMenu: {fileID: 1102582299}
   selectionMenu: {fileID: 251173022}
   optionsMenu: {fileID: 1889175437}
+  saveSlotMenuUI: {fileID: 1677776349}
   audioMixer: {fileID: 0}
   masterSlider: {fileID: 0}
   musicSlider: {fileID: 0}
@@ -5472,6 +5474,26 @@ MonoBehaviour:
   _mouseIconController: {fileID: 1677776347}
   _inventory: {fileID: 0}
   _menuFunctions: {fileID: 1677776346}
+--- !u!114 &1677776349
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1677776341}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a28e9f79f691cd43b30a5486bb6f42d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SaveSlotMenuUI
+  slotButtons:
+  - {fileID: 1727019276}
+  - {fileID: 1913273627}
+  - {fileID: 952816870}
+  slotTexts:
+  - {fileID: 150184198}
+  - {fileID: 736298534}
+  - {fileID: 290286047}
 --- !u!1 &1727019274
 GameObject:
   m_ObjectHideFlags: 0
@@ -5500,8 +5522,8 @@ RectTransform:
   m_GameObject: {fileID: 1727019274}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.1, y: 1.1, z: 1.1}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 150184197}
   m_Father: {fileID: 1427227095}
@@ -5555,9 +5577,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 205085979}
-        m_TargetAssemblyTypeName: SaveSlotManager, Assembly-CSharp
-        m_MethodName: SelectSlot
+      - m_Target: {fileID: 1677776346}
+        m_TargetAssemblyTypeName: MenuFunctions, Assembly-CSharp
+        m_MethodName: SelectSaveSlot
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5744,8 +5766,8 @@ RectTransform:
   m_GameObject: {fileID: 1913273625}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.1, y: 1.1, z: 1.1}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 736298533}
   m_Father: {fileID: 1427227095}
@@ -5799,9 +5821,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 205085979}
-        m_TargetAssemblyTypeName: SaveSlotManager, Assembly-CSharp
-        m_MethodName: SelectSlot
+      - m_Target: {fileID: 1677776346}
+        m_TargetAssemblyTypeName: MenuFunctions, Assembly-CSharp
+        m_MethodName: SelectSaveSlot
         m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -5913,8 +5935,8 @@ RectTransform:
   m_GameObject: {fileID: 2115450029}
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
+  m_LocalScale: {x: 1.1, y: 1.1, z: 1.1}
+  m_ConstrainProportionsScale: 1
   m_Children:
   - {fileID: 1554135394}
   m_Father: {fileID: 1128876149}
