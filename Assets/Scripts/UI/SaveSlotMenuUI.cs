@@ -16,6 +16,9 @@ public class SaveSlotMenuUI : MonoBehaviour
     [Header("Save Slot Text")]
     [SerializeField] private TMP_Text[] slotTexts = new TMP_Text[3];
 
+    [Header("Delete Save Buttons")]
+    [SerializeField] private Button[] deleteSlotButtons = new Button[3];
+
     /// <summary>
     /// Updates all three slots based on the current selection mode
     /// True = New Session, False = Continue Session
@@ -41,14 +44,23 @@ public class SaveSlotMenuUI : MonoBehaviour
             // If it is an Empty slot
             if (_saveData == null)
             {
+                if (deleteSlotButtons[i] != null)
+                {
+                    deleteSlotButtons[i].gameObject.SetActive(false);
+                }
+
                 slotTexts[i].text = $"Empty";
                 slotButtons[i].interactable = _newSession;
                 continue;
             }
 
-            // Format the last save time
             string _formattedTime = "Unknown";
+            if (deleteSlotButtons[i] != null)
+            {
+                deleteSlotButtons[i].gameObject.SetActive(true);
+            }
 
+            // If the save slot has saved information
             if (DateTime.TryParse(_saveData.lastSaveTime, CultureInfo.InvariantCulture, DateTimeStyles.RoundtripKind, out DateTime _saveTime))
             {
                 _formattedTime = _saveTime.ToLocalTime().ToString("MMM d, yyyy");

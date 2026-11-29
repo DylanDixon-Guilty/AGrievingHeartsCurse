@@ -169,6 +169,21 @@ public class MenuFunctions : MonoBehaviour
         SaveSlotManager.Instance.SelectSlot(_slotIndex);
     }
 
+    /// <summary>
+    /// If the player presses the X button and then presses yes, delete the save
+    /// </summary>
+    public void DeleteSaveSlot(int _slotIndex)
+    {
+        if (SaveSlotManager.Instance == null || _confirmationPage == null)
+        {
+            Debug.LogWarning("MenuFunctions: A required save system reference is missing.");
+            return;
+        }
+
+        _confirmationPage.ShowConfirmation("Deleting this save will permanently erase all progress in this session.", () => 
+        { if (SaveSlotManager.Instance.DeleteSlot(_slotIndex)) _saveSlotMenuUI.RefreshSlots(SaveSlotManager.Instance.IsNewSessionMode);});
+    }
+
     public void ExitGame()
     {
         if (_confirmationPage == null)

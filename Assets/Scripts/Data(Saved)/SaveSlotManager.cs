@@ -130,6 +130,43 @@ public class SaveSlotManager : MonoBehaviour
     }
 
     /// <summary>
+    /// Deletes the save file belonging to the slot the player selected
+    /// </summary>
+    public bool DeleteSlot(int _slotIndex)
+    {
+        if (!IsValidSlot(_slotIndex))
+        {
+            Debug.LogWarning($"SaveSlotManager: Cannot delete invalid slot {_slotIndex}.");
+            return false;
+        }
+
+        if (!HasSave(_slotIndex))
+        {
+            Debug.LogWarning($"SaveSlotManager: Slot {_slotIndex + 1} is already empty.");
+            return false;
+        }
+
+        try
+        {
+            File.Delete(GetSlotPath(_slotIndex));
+
+            // Clear the active slot if it was the one deleted
+            if (activeSlotIndex == _slotIndex)
+            {
+                activeSlotIndex = -1;
+            }
+
+            Debug.Log($"SaveSlotManager: Deleted the save in Slot {_slotIndex + 1}.");
+            return true;
+        }
+        catch (Exception _exception)
+        {
+            Debug.LogWarning($"SaveSlotManager: Failed to delete Slot {_slotIndex + 1}. {_exception.Message}");
+            return false;
+        }
+    }
+
+    /// <summary>
     /// Creates a fresh save in the selected slot
     /// This overwrites any existing save in that slot
     /// </summary>
@@ -227,7 +264,7 @@ public class SaveSlotManager : MonoBehaviour
 
         if (GameSession.Instance == null)
         {
-            Debug.LogError("SaveSlotManager: Cannot save because GameSession.Instance is missing.");
+            Debug.LogWarning("SaveSlotManager: Cannot save because GameSession.Instance is missing.");
             return false;
         }
 
@@ -310,7 +347,6 @@ public class SaveSlotManager : MonoBehaviour
 
     /// <summary>
     /// Returns the currently selected save slot
-    /// -1 means no slot has been selected
     /// </summary>
     public int GetActiveSlotIndex()
     {
