@@ -6114,7 +6114,7 @@ MonoBehaviour:
         type: 0
         typeString: CustomFieldType_Text
       - title: Sequence
-        value: SendMessage(LoadScene,Chapter01|MaleGolemRoom_Part2,GameManager);
+        value: SendMessage(LoadScene,Chapter02,GameManager);
         type: 0
         typeString: CustomFieldType_Text
       conversationID: 6

@@ -66,7 +66,7 @@ public class SaveSlotMenuUI : MonoBehaviour
                 _formattedTime = _saveTime.ToLocalTime().ToString("MMM d, yyyy");
             }
 
-            slotTexts[i].text = $"Chapter: {_saveData.chapterName}\n" + $"Last Saved: {_formattedTime}";
+            slotTexts[i].text = $"{_saveData.chapterName}\n" + $"Last Saved: {_formattedTime}";
 
             // Existing slots can always be overwritten in New Session mode
             slotButtons[i].interactable = true;
