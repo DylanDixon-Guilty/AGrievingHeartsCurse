@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 
 /// <summary>
 /// Handles spawning the loading screen between scenes
+/// Also auto-saves data
 /// </summary>
 public class LoadingScreen : MonoBehaviour
 {
