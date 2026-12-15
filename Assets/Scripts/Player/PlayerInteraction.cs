@@ -112,14 +112,15 @@ public class PlayerInteraction : MonoBehaviour
     /// </summary>
     private void HandleInteraction(RaycastHit _hit)
     {
-        CameraHotSpot hotspot = _hit.collider.GetComponent<CameraHotSpot>();
-        Lootable lootable = _hit.collider.GetComponent<Lootable>();
-        DialogueStarter dialogueStarter = _hit.collider.GetComponent<DialogueStarter>();
+        StartCutScene _cutScene = _hit.collider.GetComponent<StartCutScene>();
+        CameraHotSpot _hotSpot = _hit.collider.GetComponent<CameraHotSpot>();
+        Lootable _lootable = _hit.collider.GetComponent<Lootable>();
+        DialogueStarter _dialogueStarter = _hit.collider.GetComponent<DialogueStarter>();
 
-        if (hotspot != null)
+        if (_cutScene != null)
         {
             // A named cutscene takes priority over normal camera movement
-            if (!string.IsNullOrWhiteSpace(hotspot.cutSceneName))
+            if (!string.IsNullOrWhiteSpace(_cutScene.cutSceneName))
             {
                 if (_inventory != null)
                 {
@@ -130,22 +131,26 @@ public class PlayerInteraction : MonoBehaviour
                     Debug.LogWarning("PlayerInteraction: Inventory is not assigned.");
                 }
 
-                hotspot.StartCutScene(hotspot.cutSceneName);
+                _cutScene.BeginCutScene(_cutScene.cutSceneName);
                 return;
             }
 
             // Blank cutscene name: behave like a normal camera hotspot
-            MoveCamera(hotspot.Node);
+            MoveCamera(_hotSpot.Node);
+        }
+        else if (_hotSpot != null)
+        {
+            MoveCamera(_hotSpot.Node);
         }
 
-        if (lootable != null)
+        if (_lootable != null)
         {
-            lootable.PickUp(_inventory);
+            _lootable.PickUp(_inventory);
         }
 
-        if (dialogueStarter != null)
+        if (_dialogueStarter != null)
         {
-            dialogueStarter.StartDialogue();
+            _dialogueStarter.StartDialogue();
         }
     }
 

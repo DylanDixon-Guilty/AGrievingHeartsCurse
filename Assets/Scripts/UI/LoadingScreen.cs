@@ -55,8 +55,7 @@ public class LoadingScreen : MonoBehaviour
         }
 
         // Save the current session before leaving the scene
-        if (SaveSlotManager.Instance != null &&
-            SaveSlotManager.Instance.GetActiveSlotIndex() != -1)
+        if (SaveSlotManager.Instance != null && SaveSlotManager.Instance.GetActiveSlotIndex() != -1)
         {
             // Update the permanent location if this is a scrapbook gameplay scene
             PlayerInteraction _playerInteraction = FindFirstObjectByType<PlayerInteraction>();
@@ -67,11 +66,40 @@ public class LoadingScreen : MonoBehaviour
             }
 
             // Write the current GameSession to the active save slot
-            SaveSlotManager.Instance.SaveCurrentSession();
+            string _chapterName = GetChapterName(_sceneName);
+
+            if (!string.IsNullOrEmpty(_chapterName))
+            {
+                SaveSlotManager.Instance.SaveCurrentSession(_chapterName);
+            }
+            else
+            {
+                SaveSlotManager.Instance.SaveCurrentSession();
+            }
         }
 
         IsTransitioning = true;
         _controller.StartCoroutine(_controller.LoadSceneRoutine(_sceneName));
+    }
+
+    /// <summary>
+    /// Determines the chapter name from a gameplay scene name
+    /// </summary>
+    private static string GetChapterName(string _sceneName)
+    {
+        if (!_sceneName.StartsWith("Chapter"))
+        {
+            return null;
+        }
+
+        string _chapterNumber = _sceneName.Substring("Chapter".Length);
+
+        if (int.TryParse(_chapterNumber, out int _number))
+        {
+            return $"Chapter {_number}";
+        }
+
+        return null;
     }
 
     /// <summary>

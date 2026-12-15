@@ -10,8 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 6572268445050465566}
   - component: {fileID: 8459318572645277275}
-  - component: {fileID: 3113367731259103823}
   - component: {fileID: 5204257630245904961}
+  - component: {fileID: 731523232999992591}
   m_Layer: 6
   m_Name: OpenedDoor_(Temple_02)
   m_TagString: Untagged
@@ -93,20 +93,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!114 &3113367731259103823
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8591241451833831316}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5eb3f572ca15a4b49b986abf2f8243fa, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::CameraHotSpot
-  cutSceneName: MaleGolemRoomScene
-  node: {fileID: 0}
 --- !u!65 &5204257630245904961
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -128,3 +114,16 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 12.86, y: 12.75, z: 0.2}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &731523232999992591
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8591241451833831316}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12bfaa3ff758b484db33853f29bdaeb2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::StartCutScene
+  cutSceneName: DisableMaleGolemScene

@@ -9,6 +9,8 @@ public class SaveSlotManager : MonoBehaviour
 {
     public static SaveSlotManager Instance { get; private set; }
 
+    [SerializeField] private StartCutScene _startCutScene;
+
     private const int TOTAL_SAVE_SLOTS = 3;
     private int activeSlotIndex = -1;
 
@@ -67,9 +69,10 @@ public class SaveSlotManager : MonoBehaviour
             }
 
             Debug.Log($"SaveSlotManager: Starting a new session in Slot {_slotIndex + 1}.");
-            
-            // REMINDER: Change to CutScenes when that cutscene-conversation is available
-            LoadingScreen.LoadScene("Chapter01");
+
+            if (_startCutScene != null) _startCutScene.BeginCutScene(_startCutScene.cutSceneName);
+
+            LoadingScreen.LoadScene("CutScenes");
         }
         else
         {
