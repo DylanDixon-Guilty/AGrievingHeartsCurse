@@ -204,7 +204,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9a8a7aa793865044fa7afa3b86ff781a, type: 2}
   normalSpeechBubble: {fileID: 0}
   reversedSpeechBubble: {fileID: 0}
-  testConversationName: MaleGolemRoomScene
+  testConversationName: IntroScene
   dialogueUIPrefab: {fileID: 7366720854964084709, guid: bbff260f67729dc47b45fe7a3e03ef29, type: 3}
 --- !u!114 &883936549
 MonoBehaviour:
