@@ -2753,7 +2753,7 @@ MonoBehaviour:
         typeString: CustomFieldType_Text
       - title: Dialogue Text
         value: "With her new Bachelor\u2019s in archaeology, she was confident that
-          she was just as good as any old guide\u2014despite never having gone to
+          she was just as good as any old guide\u2014although never having gone to
           this place."
         type: 0
         typeString: CustomFieldType_Text
@@ -2787,7 +2787,7 @@ MonoBehaviour:
         width: 160
         height: 30
     entryGroups: []
-    canvasScrollPosition: {x: 0, y: 3636.0664}
+    canvasScrollPosition: {x: 0, y: 3285.2244}
     canvasZoom: 0.99000025
   - id: 10
     fields:
